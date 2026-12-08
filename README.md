@@ -14,6 +14,6 @@
 
 Settings → Pages → Source: Deploy from a branch → `main` και `/ (root)`.
 
-## Ημερολόγιο διαθεσιμότητας (Airbnb)
+## Ημερολόγιο διαθεσιμότητας (Airbnb + Booking)
 
-Το `.github/workflows/airbnb-calendar.yml` διαβάζει κάθε 3 ώρες το ημερολόγιο του Airbnb και γράφει το `data/availability.json` (μόνο κλεισμένες ημερομηνίες). Ο σύνδεσμος iCal του Airbnb μπαίνει ως secret: Settings → Secrets and variables → Actions → `AIRBNB_ICAL_URL`. Χωρίς αυτόν, ο συγχρονισμός απλώς παραλείπεται. Χειροκίνητος συγχρονισμός: Actions → Airbnb calendar sync → Run workflow.
+Το `.github/workflows/airbnb-calendar.yml` διαβάζει κάθε 3 ώρες τα ημερολόγια του Airbnb και του Booking, ενώνει τις κλεισμένες ημερομηνίες και γράφει το `data/availability.json` (μόνο ημερομηνίες, χωρίς ονόματα). Οι σύνδεσμοι iCal μπαίνουν ως secrets: Settings → Secrets and variables → Actions → `AIRBNB_ICAL_URL` και `BOOKING_ICAL_URL`. Όποιος λείπει απλώς παραλείπεται. Χειροκίνητος συγχρονισμός: Actions → Calendar sync (Airbnb + Booking) → Run workflow.
