@@ -22,7 +22,8 @@ jobs:
           python-version: "3.12"
       - name: Update availability from Airbnb and Booking
         env:
-          AIRBNB_ICAL_URL: ${{ secrets.AIRBNB_ICAL_URL }}
+          # Airbnb paused while the listing is suspended. To turn it back on, remove the # below.
+          # AIRBNB_ICAL_URL: ${{ secrets.AIRBNB_ICAL_URL }}
           BOOKING_ICAL_URL: ${{ secrets.BOOKING_ICAL_URL }}
         run: python scripts/update_availability.py
       - name: Commit if changed
