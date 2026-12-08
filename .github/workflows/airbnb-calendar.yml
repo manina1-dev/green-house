@@ -1,4 +1,4 @@
-name: Airbnb calendar sync
+name: Calendar sync (Airbnb + Booking)
 
 on:
   schedule:
@@ -20,9 +20,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Update availability from Airbnb
+      - name: Update availability from Airbnb and Booking
         env:
           AIRBNB_ICAL_URL: ${{ secrets.AIRBNB_ICAL_URL }}
+          BOOKING_ICAL_URL: ${{ secrets.BOOKING_ICAL_URL }}
         run: python scripts/update_availability.py
       - name: Commit if changed
         run: |
@@ -30,7 +31,8 @@ jobs:
             echo "Nothing to commit"; exit 0
           fi
           git config user.name "github-actions[bot]"
-          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/availability.json
-          git commit -m "Update availability from Airbnb"
+          git commit -m "Update availability from Airbnb and Booking"
+          git pull --rebase
           git push
