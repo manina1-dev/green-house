@@ -14,6 +14,11 @@ window.HOUSE = {
   // Στοιχεία επικοινωνίας (αφήστε κενό "" για να κρυφτεί το κουμπί)
   phone: "+30 697 404 6224",
   whatsapp: "306974046224", // αριθμός χωρίς + και κενά
+  // Έτοιμο μήνυμα που ανοίγει στο WhatsApp, ώστε να φαίνεται για ποιο κατάλυμα σας γράφουν
+  whatsappText: {
+    el: "Γεια σας! Σας γράφω για το Green House Schinias (greenhouseschinias.gr). ",
+    en: "Hello! I'm writing about Green House Schinias (greenhouseschinias.gr). ",
+  },
   email: "manina.irvine@gmail.com",
   instagram: "",
 

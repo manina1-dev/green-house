@@ -65,6 +65,11 @@
     document.documentElement.lang = l;
     $("#langToggle").textContent = l === "en" ? "EL" : "EN";
     try { localStorage.setItem("gh-lang", l); } catch (e) {}
+    // WhatsApp opens with a ready message that names the house, in the page language
+    const waText = H.whatsappText && H.whatsappText[l];
+    if (H.whatsapp) $$(".contact-whatsapp").forEach(a => {
+      a.href = "https://wa.me/" + H.whatsapp + (waText ? "?text=" + encodeURIComponent(waText) : "");
+    });
     buildGallery();
     renderCalendar();
   }
