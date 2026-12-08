@@ -49,8 +49,9 @@
     "around.6.t": "A day in Athens", "around.6.d": "The Acropolis, Plaka and the museums of Athens make an easy day trip, about an hour by car.",
     "nav.availability": "Availability",
     "cal.eyebrow": "Availability", "cal.title": "When the house is free",
-    "cal.lead": "This calendar updates automatically. Found free dates? Send us a message and we'll book them for you, or book on Booking.com.",
-    "cal.free": "Available", "cal.booked": "Booked", "cal.book": "Ask about your dates",
+    "cal.lead": "Tap your arrival and departure dates on the calendar and send us a WhatsApp message so we can book them for you, or book on Booking.com. The calendar updates automatically.",
+    "cal.free": "Available", "cal.booked": "Booked", "cal.book": "Ask about your dates", "cal.sel": "Your dates",
+    "req.in": "Arrival", "req.out": "Departure", "req.nights": "Nights", "req.guests": "Guests", "req.clear": "Clear dates",
   };
 
   // ---------- language ----------
@@ -122,23 +123,59 @@
   link(".contact-phone", H.phone && "tel:" + H.phone.replace(/\s/g, ""));
 
   // ---------- availability calendar (data/availability.json, synced from Airbnb and Booking) ----------
+  // Tap arrival, then departure: the stay is highlighted and the WhatsApp button sends the dates.
   const calMonths = $("#calMonths"), calPrev = $("#calPrev"), calNext = $("#calNext"), calUpdated = $("#calUpdated");
+  const calHint = $("#calHint"), calWa = $("#calWa"), selGuests = $("#selGuests");
   const MAX_AHEAD = 12; // months shown ahead
-  let booked = [], updatedAt = null, offset = 0;
-  const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  let booked = [], updatedAt = null, offset = 0, selIn = null, selOut = null, hintKey = "pickIn";
+  const pad = n => String(n).padStart(2, "0");
+  const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const parseKey = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
+  const today = new Date(); today.setHours(0, 0, 0, 0);
   const isBooked = k => booked.some(([s, e]) => k >= s && k < e); // nights: the check-out day stays free
+  const freeNight = d => d >= today && !isBooked(iso(d));
+  const nightsBetween = (x, y) => Math.round((y - x) / 86400000);
+  function canCheckout(d) {
+    if (!selIn || d <= selIn) return false;
+    for (let x = new Date(selIn); x < d; x.setDate(x.getDate() + 1)) if (!freeNight(x)) return false;
+    return true;
+  }
+  const HINT = {
+    el: { pickIn: "Πατήστε την ημερομηνία άφιξης.", pickOut: "Τώρα πατήστε την ημερομηνία αναχώρησης.", done: "Οι ημερομηνίες σας επιλέχθηκαν. Πατήστε «Ρωτήστε για τις ημερομηνίες σας» για να μας στείλετε μήνυμα.", gap: "Κάποιες από αυτές τις μέρες είναι κλεισμένες. Διαλέξτε άλλη ημερομηνία." },
+    en: { pickIn: "Tap your arrival date.", pickOut: "Now tap your departure date.", done: "Your dates are selected. Tap “Ask about your dates” to send us a message.", gap: "Some of those days are booked. Please choose another date." },
+  };
+  const setHint = k => { hintKey = k; if (calHint) calHint.textContent = HINT[lang][k]; };
+  const WDAY = { el: ["Κυρ", "Δευ", "Τρι", "Τετ", "Πεμ", "Παρ", "Σαβ"], en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] };
+  const fmt = d => `${WDAY[lang][d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+  // The selected dates under the calendar, and a WhatsApp message that carries them
+  function updateSel() {
+    if (!calMonths) return;
+    $("#selIn").textContent = selIn ? fmt(selIn) : "—";
+    $("#selOut").textContent = selOut ? fmt(selOut) : "—";
+    $("#selNights").textContent = selIn && selOut ? String(nightsBetween(selIn, selOut)) : "—";
+    $("#selClear").hidden = !selIn;
+    if (!calWa || !H.whatsapp) return;
+    let text = (H.whatsappText && H.whatsappText[lang]) || "";
+    if (selIn && selOut) {
+      const L = lang === "en"
+        ? ["Hello! I'd like to book Green House Schinias (greenhouseschinias.gr) for these dates:", "Arrival", "Departure", "Nights", "Guests"]
+        : ["Γεια σας! Θα ήθελα να κλείσω το Green House Schinias (greenhouseschinias.gr) για αυτές τις ημερομηνίες:", "Άφιξη", "Αναχώρηση", "Βράδια", "Άτομα"];
+      text = [L[0], "", `${L[1]}: ${fmt(selIn)}`, `${L[2]}: ${fmt(selOut)}`, `${L[3]}: ${nightsBetween(selIn, selOut)}`, `${L[4]}: ${selGuests.value}`].join("\n");
+    }
+    calWa.href = "https://wa.me/" + H.whatsapp + (text ? "?text=" + encodeURIComponent(text) : "");
+  }
   const perView = () => (matchMedia("(max-width: 900px)").matches ? 1 : 2);
   function renderCalendar() {
     if (!calMonths) return;
     const loc = lang === "en" ? "en-GB" : "el-GR";
-    const now = new Date(), todayKey = iso(now), n = perView();
+    const todayKey = iso(today), n = perView();
     offset = Math.max(0, Math.min(offset, MAX_AHEAD - n));
     calPrev.disabled = offset === 0; calNext.disabled = offset >= MAX_AHEAD - n;
     const dows = [];
     for (let i = 0; i < 7; i++) dows.push(new Date(2024, 0, 1 + i).toLocaleDateString(loc, { weekday: "short" })); // Mon..Sun
     calMonths.innerHTML = "";
     for (let m = 0; m < n; m++) {
-      const first = new Date(now.getFullYear(), now.getMonth() + offset + m, 1);
+      const first = new Date(today.getFullYear(), today.getMonth() + offset + m, 1);
       const box = document.createElement("div"); box.className = "cal-month";
       const h = document.createElement("h3");
       h.textContent = first.toLocaleDateString(loc, { month: "long", year: "numeric" });
@@ -147,11 +184,19 @@
       for (let i = 0; i < (first.getDay() + 6) % 7; i++) grid.appendChild(document.createElement("div"));
       const days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
       for (let d = 1; d <= days; d++) {
-        const k = iso(new Date(first.getFullYear(), first.getMonth(), d));
+        const date = new Date(first.getFullYear(), first.getMonth(), d), k = iso(date), t = date.getTime();
         const c = document.createElement("div"); c.className = "d"; c.textContent = d;
-        if (k < todayKey) c.classList.add("past");
-        else if (isBooked(k)) { c.classList.add("booked"); c.title = lang === "en" ? "Booked" : "Κλεισμένο"; }
+        const past = date < today, bk = !past && isBooked(k);
+        if (past) c.classList.add("past");
+        else if (bk) { c.classList.add("booked"); c.title = lang === "en" ? "Booked" : "Κλεισμένο"; }
         if (k === todayKey) c.classList.add("today");
+        if (selIn && t === selIn.getTime()) c.classList.add("sel-in");
+        else if (selOut && t === selOut.getTime()) c.classList.add("sel-out");
+        else if (selIn && selOut && date > selIn && date < selOut) c.classList.add("sel-mid");
+        // a booked day can still be a departure day, when the nights before it are free
+        if ((!past && !bk) || (selIn && !selOut && canCheckout(date))) {
+          c.dataset.k = k; c.tabIndex = 0; c.setAttribute("role", "button"); c.classList.add("pick");
+        }
         grid.appendChild(c);
       }
       box.append(h, grid); calMonths.appendChild(box);
@@ -160,11 +205,24 @@
       ? (lang === "en" ? "Last updated: " : "Τελευταία ενημέρωση: ") +
         updatedAt.toLocaleString(loc, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })
       : "";
+    setHint(hintKey); updateSel();
+  }
+  function pick(k) {
+    const d = parseKey(k);
+    if (!selIn || selOut) { selIn = d; selOut = null; setHint("pickOut"); }
+    else if (canCheckout(d)) { selOut = d; setHint("done"); }
+    else if (freeNight(d)) { selIn = d; setHint("pickOut"); }
+    else { setHint("gap"); return; }
+    renderCalendar();
   }
   if (calMonths) {
     calPrev.addEventListener("click", () => { offset -= perView(); renderCalendar(); });
     calNext.addEventListener("click", () => { offset += perView(); renderCalendar(); });
     matchMedia("(max-width: 900px)").addEventListener("change", renderCalendar);
+    calMonths.addEventListener("click", e => { const c = e.target.closest("[data-k]"); if (c) pick(c.dataset.k); });
+    calMonths.addEventListener("keydown", e => { const c = e.target.closest("[data-k]"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(c.dataset.k); } });
+    $("#selClear").addEventListener("click", () => { selIn = selOut = null; setHint("pickIn"); renderCalendar(); });
+    selGuests.addEventListener("change", updateSel);
     fetch("data/availability.json?t=" + Date.now(), { cache: "no-store" })
       .then(r => (r.ok ? r.json() : null))
       .then(j => {
