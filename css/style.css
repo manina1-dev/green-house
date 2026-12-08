@@ -114,6 +114,20 @@ section{padding:110px 0}
 .cal-grid .d.booked{color:#9aa59c;text-decoration:line-through;background:rgba(63,90,69,.12)}
 .cal-grid .d.past{color:#c4c9c2}
 .cal-grid .d.today{outline:1px solid var(--green);outline-offset:-4px}
+.cal-grid .d.pick{cursor:pointer;transition:background .2s,color .2s}
+.cal-grid .d.pick:hover{background:rgba(169,184,160,.45)}
+.cal-grid .d.sel-in,.cal-grid .d.sel-out{background:var(--green)!important;color:#fff!important;text-decoration:none}
+.cal-grid .d.sel-mid{background:var(--sage)!important;color:var(--ink);text-decoration:none}
+.lg-sel{background:var(--green)}
+.cal-sel{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.cal-hint{margin:0 0 16px;font-family:var(--serif);font-style:italic;font-size:1.15rem}
+.cal-picked{display:grid;grid-template-columns:repeat(3,1fr) auto auto;gap:20px;align-items:end}
+.sel-label{display:block;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cal-picked strong{font-family:var(--serif);font-weight:400;font-size:1.25rem}
+.cal-picked select{font:400 1rem var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:6px 10px}
+.sel-clear{background:none;border:0;border-bottom:1px solid var(--muted);padding:2px 0;font:500 .66rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.sel-clear:hover{color:var(--ink);border-color:var(--ink)}
+.sel-clear[hidden]{display:none}
 .cal-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
 .cal-legend{display:flex;gap:26px;font-size:.8rem}
 .cal-legend>span{display:inline-flex;align-items:center;gap:8px}
@@ -190,3 +204,10 @@ section{padding:110px 0}
   .cal-nav{top:22px;left:6px;right:6px}
 }
 @media (max-width:520px){.am-grid{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .cal-picked{grid-template-columns:1fr 1fr;gap:16px 20px}
+  .cal-picked strong{font-size:1.1rem;white-space:nowrap}
+  .cal-hint{font-size:1.05rem}
+  .sel-clear{justify-self:start}
+  .cal-legend{flex-wrap:wrap;gap:10px 20px}
+}
