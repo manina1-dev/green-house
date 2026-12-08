@@ -6,6 +6,9 @@ window.HOUSE = {
   // Ο σύνδεσμος της αγγελίας στο Airbnb (κενό "" = κρυφό κουμπί)
   airbnbUrl: "https://www.airbnb.gr/rooms/1600091288030232101",
 
+  // Ο σύνδεσμος της σελίδας στο Booking.com (κενό "" = κρυφό κουμπί)
+  bookingUrl: "https://www.booking.com/hotel/gr/green-house-schinias.html",
+
   // Στοιχεία επικοινωνίας (αφήστε κενό "" για να κρυφτεί το κουμπί)
   phone: "+30 697 404 6224",
   whatsapp: "306974046224", // αριθμός χωρίς + και κενά

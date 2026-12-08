@@ -9,7 +9,7 @@
   // ---------- English translations (Greek is the text in index.html) ----------
   const EN = {
     "nav.about": "The house", "nav.spaces": "Spaces", "nav.gallery": "Photos", "nav.location": "Location", "nav.contact": "Contact",
-    "cta.book": "Book", "cta.book.direct": "Book & contact", "cta.airbnb": "Book on Airbnb", "cta.call": "Phone",
+    "cta.book": "Book", "cta.book.direct": "Book & contact", "cta.airbnb": "Book on Airbnb", "cta.booking": "Book on Booking.com", "cta.call": "Phone",
     "hero.eyebrow": "Schinias · Attica", "hero.title": "A house in the green, minutes from the sea",
     "about.eyebrow": "The house", "about.title": "Calm, nature and the sea",
     "about.p1": "A peaceful detached house surrounded by greenery, just a few minutes from Schinias beach.",
@@ -37,7 +37,7 @@
     "rules.1": "Up to 6 guests", "rules.3": "Pets allowed",
     "rules.4": "No smoking (including e-cigarettes)", "rules.5": "No parties or events", "rules.6": "Exterior security camera on the property",
     "contact.eyebrow": "Book & contact", "contact.title": "Come and stay at Green House",
-    "contact.lead": "To book or ask anything, contact us directly. If you prefer, you can also book through Airbnb.",
+    "contact.lead": "To book or ask anything, contact us directly. If you prefer, you can also book through Airbnb or Booking.com.",
     "footer.ama": "Property Reg. No.",
     "around.eyebrow": "Around the house", "around.title": "Sea, nature and history",
     "around.lead": "Schinias is a perfect base for relaxing by the sea, and for day trips around north-east Attica.",
@@ -49,7 +49,7 @@
     "around.6.t": "A day in Athens", "around.6.d": "The Acropolis, Plaka and the museums of Athens make an easy day trip, about an hour by car.",
     "nav.availability": "Availability",
     "cal.eyebrow": "Availability", "cal.title": "When the house is free",
-    "cal.lead": "This calendar updates automatically. Found free dates? Send us a message and we'll book them for you, or book on Airbnb.",
+    "cal.lead": "This calendar updates automatically. Found free dates? Send us a message and we'll book them for you, or book on Airbnb or Booking.com.",
     "cal.free": "Available", "cal.booked": "Booked", "cal.book": "Ask about your dates",
   };
 
@@ -111,11 +111,12 @@
   // ---------- contact links (hidden when empty in config) ----------
   const link = (sel, href) => $$(sel).forEach(a => { if (href) a.href = href; else a.remove(); });
   link(".airbnb-link", H.airbnbUrl);
+  link(".booking-link", H.bookingUrl);
   link(".contact-whatsapp", H.whatsapp && "https://wa.me/" + H.whatsapp);
   link(".contact-email", H.email && "mailto:" + H.email);
   link(".contact-phone", H.phone && "tel:" + H.phone.replace(/\s/g, ""));
 
-  // ---------- availability calendar (data/availability.json, synced from Airbnb) ----------
+  // ---------- availability calendar (data/availability.json, synced from Airbnb and Booking) ----------
   const calMonths = $("#calMonths"), calPrev = $("#calPrev"), calNext = $("#calNext"), calUpdated = $("#calUpdated");
   const MAX_AHEAD = 12; // months shown ahead
   let booked = [], updatedAt = null, offset = 0;
