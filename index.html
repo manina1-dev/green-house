@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261208c">
+<link rel="stylesheet" href="css/style.css?v=20261208d">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%233f5a45'/><path d='M16 7c-5 4-6 9-3 13 1 1 2 2 3 2v3h1v-3c4-1 6-6 3-11-1-2-2-3-4-4Z' fill='%23f3efe6'/></svg>">
 </head>
 <body>
@@ -159,20 +159,31 @@
   <div class="wrap">
     <p class="kicker reveal" data-i18n="cal.eyebrow">Διαθεσιμότητα</p>
     <h2 class="reveal" data-i18n="cal.title">Πότε είναι ελεύθερο το σπίτι</h2>
-    <p class="cal-lead reveal" data-i18n="cal.lead">Το ημερολόγιο ενημερώνεται αυτόματα. Βρήκατε ελεύθερες ημερομηνίες; Στείλτε μας μήνυμα για να τις κλείσουμε για εσάς ή κάντε κράτηση στο Booking.</p>
+    <p class="cal-lead reveal" data-i18n="cal.lead">Πατήστε στο ημερολόγιο την ημερομηνία άφιξης και αναχώρησης και στείλτε μας μήνυμα στο WhatsApp για να τις κλείσουμε για εσάς, ή κάντε κράτηση στο Booking. Το ημερολόγιο ενημερώνεται αυτόματα.</p>
     <div class="cal reveal" id="calendar">
       <div class="cal-nav">
         <button type="button" class="cal-btn" id="calPrev" aria-label="Previous month">←</button>
         <button type="button" class="cal-btn" id="calNext" aria-label="Next month">→</button>
       </div>
       <div class="cal-months" id="calMonths"></div>
+      <div class="cal-sel">
+        <p class="cal-hint" id="calHint"></p>
+        <div class="cal-picked">
+          <div><span class="sel-label" data-i18n="req.in">Άφιξη</span><strong id="selIn">—</strong></div>
+          <div><span class="sel-label" data-i18n="req.out">Αναχώρηση</span><strong id="selOut">—</strong></div>
+          <div><span class="sel-label" data-i18n="req.nights">Βράδια</span><strong id="selNights">—</strong></div>
+          <label><span class="sel-label" data-i18n="req.guests">Άτομα</span><select id="selGuests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+          <button class="sel-clear" id="selClear" type="button" data-i18n="req.clear">Καθαρισμός</button>
+        </div>
+      </div>
       <div class="cal-foot">
         <div class="cal-legend">
           <span><i class="lg lg-free"></i><span data-i18n="cal.free">Διαθέσιμο</span></span>
           <span><i class="lg lg-booked"></i><span data-i18n="cal.booked">Κλεισμένο</span></span>
+          <span><i class="lg lg-sel"></i><span data-i18n="cal.sel">Οι ημερομηνίες σας</span></span>
         </div>
         <div class="cal-actions">
-          <a class="btn btn-solid contact-whatsapp" href="#" target="_blank" rel="noopener" data-i18n="cal.book">Ρωτήστε για τις ημερομηνίες σας</a>
+          <a class="btn btn-solid contact-whatsapp" id="calWa" href="#" target="_blank" rel="noopener" data-i18n="cal.book">Ρωτήστε για τις ημερομηνίες σας</a>
           <a class="btn btn-outline airbnb-link" href="#" target="_blank" rel="noopener" data-i18n="cta.airbnb">Κράτηση στο Airbnb</a>
           <a class="btn btn-outline booking-link" href="#" target="_blank" rel="noopener" data-i18n="cta.booking">Κράτηση στο Booking</a>
         </div>
@@ -261,7 +272,7 @@
   <button class="lb-btn lb-next" type="button" aria-label="Next">→</button>
 </div>
 
-<script src="js/config.js?v=20261208c"></script>
-<script src="js/main.js?v=20261208c"></script>
+<script src="js/config.js?v=20261208d"></script>
+<script src="js/main.js?v=20261208d"></script>
 </body>
 </html>
