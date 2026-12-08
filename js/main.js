@@ -37,7 +37,7 @@
     "rules.1": "Up to 6 guests", "rules.3": "Pets allowed",
     "rules.4": "No smoking (including e-cigarettes)", "rules.5": "No parties or events", "rules.6": "Exterior security camera on the property",
     "contact.eyebrow": "Book & contact", "contact.title": "Come and stay at Green House",
-    "contact.lead": "To book or ask anything, contact us directly. If you prefer, you can also book through Airbnb or Booking.com.",
+    "contact.lead": "To book or ask anything, contact us directly. If you prefer, you can also book through Booking.com.",
     "footer.ama": "Property Reg. No.",
     "around.eyebrow": "Around the house", "around.title": "Sea, nature and history",
     "around.lead": "Schinias is a perfect base for relaxing by the sea, and for day trips around north-east Attica.",
@@ -49,7 +49,7 @@
     "around.6.t": "A day in Athens", "around.6.d": "The Acropolis, Plaka and the museums of Athens make an easy day trip, about an hour by car.",
     "nav.availability": "Availability",
     "cal.eyebrow": "Availability", "cal.title": "When the house is free",
-    "cal.lead": "This calendar updates automatically. Found free dates? Send us a message and we'll book them for you, or book on Airbnb or Booking.com.",
+    "cal.lead": "This calendar updates automatically. Found free dates? Send us a message and we'll book them for you, or book on Booking.com.",
     "cal.free": "Available", "cal.booked": "Booked", "cal.book": "Ask about your dates",
   };
 

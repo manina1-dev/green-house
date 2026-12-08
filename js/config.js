@@ -4,7 +4,9 @@
 // ===========================================================
 window.HOUSE = {
   // Ο σύνδεσμος της αγγελίας στο Airbnb (κενό "" = κρυφό κουμπί)
-  airbnbUrl: "https://www.airbnb.gr/rooms/1600091288030232101",
+  // Προσωρινά κενό: η αγγελία στο Airbnb είναι σε αναστολή. Όταν ξανανοίξει, βάλτε πάλι:
+  // "https://www.airbnb.gr/rooms/1600091288030232101"
+  airbnbUrl: "",
 
   // Ο σύνδεσμος της σελίδας στο Booking.com (κενό "" = κρυφό κουμπί)
   bookingUrl: "https://www.booking.com/hotel/gr/green-house-schinias.html",
