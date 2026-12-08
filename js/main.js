@@ -9,7 +9,7 @@
   // ---------- English translations (Greek is the text in index.html) ----------
   const EN = {
     "nav.about": "The house", "nav.spaces": "Spaces", "nav.gallery": "Photos", "nav.location": "Location", "nav.contact": "Contact",
-    "cta.book": "Book", "cta.book.direct": "Book & contact", "cta.airbnb": "Book on Airbnb", "cta.booking": "Book on Booking.com", "cta.call": "Phone",
+    "cta.book": "Book & questions", "cta.book.direct": "Book & questions", "cta.airbnb": "Book on Airbnb", "cta.booking": "Book on Booking.com", "cta.call": "Phone",
     "hero.eyebrow": "Schinias · Attica", "hero.title": "A house in the green, minutes from the sea",
     "about.eyebrow": "The house", "about.title": "Calm, nature and the sea",
     "about.p1": "A peaceful detached house surrounded by greenery, just a few minutes from Schinias beach.",
@@ -36,8 +36,8 @@
     "rules.eyebrow": "Good to know", "rules.title": "Before you arrive",
     "rules.1": "Up to 6 guests", "rules.3": "Pets allowed",
     "rules.4": "No smoking (including e-cigarettes)", "rules.5": "No parties or events", "rules.6": "Exterior security camera on the property",
-    "contact.eyebrow": "Book & contact", "contact.title": "Come and stay at Green House",
-    "contact.lead": "To book or ask anything, contact us directly. If you prefer, you can also book through Booking.com.",
+    "contact.eyebrow": "Book & questions", "contact.title": "Come and stay at Green House",
+    "contact.lead": "Want to book, or have a question? Contact us directly, we'll be happy to help. If you prefer, you can also book through Booking.com.",
     "footer.ama": "Property Reg. No.",
     "around.eyebrow": "Around the house", "around.title": "Sea, nature and history",
     "around.lead": "Schinias is a perfect base for relaxing by the sea, and for day trips around north-east Attica.",
