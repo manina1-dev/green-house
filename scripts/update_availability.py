@@ -1,7 +1,9 @@
-"""Fetch the Airbnb iCal export and write data/availability.json.
+"""Fetch the Airbnb and Booking.com iCal exports and write data/availability.json.
 
 Only booked/blocked date ranges are stored (no names, prices or notes).
-The iCal URL comes from the AIRBNB_ICAL_URL environment variable (a GitHub secret).
+The iCal URLs come from the AIRBNB_ICAL_URL and BOOKING_ICAL_URL environment
+variables (GitHub secrets). Either one may be missing; the dates of all the
+calendars that are set are merged.
 """
 import datetime as dt
 import json
@@ -58,20 +60,38 @@ def merge(ranges, today):
     return [[s.isoformat(), e.isoformat()] for s, e in out]
 
 
-def main():
-    url = os.environ.get("AIRBNB_ICAL_URL", "").strip()
-    if not url:
-        # Not set up yet: leave the calendar as it is, without failing the workflow.
-        print("AIRBNB_ICAL_URL is not set - skipping")
-        return
+SOURCES = (("Airbnb", "AIRBNB_ICAL_URL"), ("Booking", "BOOKING_ICAL_URL"))
+
+
+def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (calendar sync)"})
     with urllib.request.urlopen(req, timeout=60) as r:
-        text = r.read().decode("utf-8", "replace")
-    if "BEGIN:VCALENDAR" not in text:
-        sys.exit("The URL did not return an iCal calendar")
+        return r.read().decode("utf-8", "replace")
+
+
+def main():
+    ranges, used = [], 0
+    for name, var in SOURCES:
+        url = os.environ.get(var, "").strip()
+        if not url:
+            print(f"{var} is not set - skipping {name}")
+            continue
+        text = fetch(url)
+        if "BEGIN:VCALENDAR" not in text:
+            # Never publish a calendar with one source missing: that would show
+            # its booked dates as free. Fail and keep the last good file.
+            sys.exit(f"The {name} URL did not return an iCal calendar")
+        found = parse_ics(text)
+        print(f"{name}: {len(found)} events")
+        ranges += found
+        used += 1
+    if not used:
+        # Not set up yet: leave the calendar as it is, without failing the workflow.
+        print("No calendar URL is set - nothing to sync")
+        return
 
     now = dt.datetime.now(dt.timezone.utc)
-    booked = merge(parse_ics(text), now.date())
+    booked = merge(ranges, now.date())
 
     old = {}
     if os.path.exists(OUT):
